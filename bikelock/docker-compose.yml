@@ -1,0 +1,55 @@
+name: bikelock
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+    volumes:
+      - ./secrets:/keys:ro
+      - ./backend/app:/srv/app        # hot-reload en dev
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  # Generation one-shot des cles Ed25519 : docker compose --profile setup run --rm keygen
+  keygen:
+    build: ./backend
+    profiles: ["setup"]
+    user: root
+    volumes:
+      - ./secrets:/keys
+    command: python -m app.scripts.gen_keys --out /keys
+
+  # Outil optionnel : docker compose --profile tools up -d adminer  -> http://localhost:8080
+  adminer:
+    image: adminer
+    profiles: ["tools"]
+    ports:
+      - "8080:8080"
+    depends_on: [db]
+
+volumes:
+  pgdata:

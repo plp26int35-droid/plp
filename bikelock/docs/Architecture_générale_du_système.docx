@@ -1,0 +1,181 @@
+Architecture générale du système
+
+Schéma de séquence UML par scénario : réservation
+
+---
+
+config:
+
+  theme: dark
+
+---
+
+**sequenceDiagram**
+
+    autonumber
+
+    actor Usager
+
+    participant App as App mobile
+
+    participant API as API backend
+
+    participant DB as Base de données
+
+    Usager**-****>****>**App**:** Choisit le train et une place vélo
+
+    App**-****>****>**API**:** POST /reservations + JWT d'accès + données du trajet
+
+    API**-****>****>**API**:** Valide le JWT d'accès
+
+    **alt** Authentification refusée
+
+        API**--****>****>**App**:** 401 - Authentification requise
+
+        App**--****>****>**Usager**:** Demande une reconnexion
+
+    **else** Authentification valide
+
+        API**-****>****>**DB**:** Crée la réservation et attribue un crochet
+
+        Note over API,DB**:** Opération atomique avec protection contre les doubles réservations
+
+        **alt** Aucun crochet disponible
+
+            DB**--****>****>**API**:** Aucune réservation créée
+
+            API**--****>****>**App**:** 409 - Plus de place disponible
+
+            App**--****>****>**Usager**:** Affiche l'indisponibilité
+
+        **else** Réservation enregistrée
+
+            DB**--****>****>**API**:** Réservation confirmée + ID + crochet
+
+            API**-****>****>**API**:** Construit le jeton de réservation
+
+            API**-****>****>**API**:** Signe le jeton avec Ed25519
+
+            API**--****>****>**App**:** 201 - Réservation + jeton signé
+
+            App**-****>****>**App**:** Génère le QR à partir du jeton
+
+            App**-****>****>**App**:** Met le QR en cache
+
+            App**--****>****>**Usager**:** Affiche la confirmation et le QR
+
+        **end**
+
+    **end**
+
+Schéma de séquence UML par scénario : scan
+
+---
+
+config:
+
+  theme: dark
+
+---
+
+**sequenceDiagram**
+
+    autonumber
+
+    actor Usager
+
+    participant Lecteur as Lecteur QR
+
+    participant ESP32 as Contrôleur ESP32
+
+    participant Verrou as Verrou + capteur
+
+    Usager**-****>****>**Lecteur**:** Présente le QR
+
+    Lecteur**-****>****>**ESP32**:** Transmet le contenu décodé du QR 
+
+    ESP32**-****>****>**ESP32**:** Vérifie le jeton de réservation
+
+    **alt** QR refusé
+
+        ESP32**-****>****>**Lecteur**:** Commande le signal de refus
+
+        Lecteur**--****>****>**Usager**:** Bip de refus + LED rouge
+
+    **else** QR accepté
+
+        ESP32**-****>****>**Verrou**:** Commande de verrouillage ou déverrouillage via étage de puissance
+
+        Note over Verrou**:** Verrou alimenté en 24 V
+
+        **alt** Position déverrouillée confirmée avant le délai limite
+
+            Verrou**--****>****>**ESP32**:** Position verrouillage ou déverrouillée confirmée
+
+            ESP32**-****>****>**ESP32**:** Enregistre l'état et le succès 
+
+            ESP32**-****>****>**Lecteur**:** Commande le signal de succès
+
+            Lecteur**--****>****>**Usager**:** Bip de succès + LED verte
+
+        **else** Délai écoulé sans confirmation
+
+            ESP32**-****>****>**ESP32**:** Enregistre le défaut 
+
+            ESP32**-****>****>**Lecteur**:** Commande le signal d'erreur
+
+            Lecteur**--****>****>**Usager**:** Signale l'échec du verrouillage ou déverrouillage
+
+        **end**
+
+    **end**
+
+Schéma de séquence UML par scénario : panne réseau
+
+---
+
+config:
+
+  theme: dark
+
+---
+
+**sequenceDiagram**
+
+    autonumber
+
+    participant API as API backend
+
+    participant Lecteur as Lecteur QR
+
+    participant ESP32 as Contrôleur ESP32
+
+    participant Verrou as Verrou + capteur
+
+    API**-****>****>**ESP32**:** Paquet signé chiffré
+
+    Note over ESP32**:** Stocke en flash, règle RTC
+
+    Note over Lecteur,ESP32: Réseau perdu **:** tunnel, zone blanche
+
+    Note over Lecteur**:** Usager présente son QR
+
+    Lecteur**-****>****>**ESP32**:** Trame QR (UART)
+
+    Note over ESP32**:** Vérifie tout en local
+
+    ESP32**-****>****>**Verrou**:** Commande 24 V
+
+    Verrou**--****>****>**ESP32**:** Fin de course OK
+
+    Note over ESP32**:** Journal en file (FRAM)
+
+    ESP32**--****>****>**Lecteur**:** LED verte
+
+    Note over API,ESP32**:** Réseau de retour
+
+    ESP32**-****>****>**API**:** Événements + ID
+
+    API**--****>****>**ESP32**:** Accusé de réception
+
+    Note over ESP32**:** Purge la file envoyée

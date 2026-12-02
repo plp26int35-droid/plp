@@ -1,0 +1,403 @@
+**Diagramme bête à cornes :**
+
+**Diagramme Pieuvre :**
+
+FP1 : Permettre à l’usager de garer son vélo sans effort
+
+FC1 : Adapter notre système au système d’alimentation du train
+
+FC2 : S’ancrer solidement à la structure du train
+
+FC3 : Respecter l’encombrement
+
+FC4 : Ne pas gêner la circulation dans le train
+
+FC5 : Respecter les exigences d’accessibilité et de sécurité ferroviaire
+
+FC6 : Minimiser la consommation d’énergie
+
+FC7 : Faciliter l’entretien
+
+FC8 : Sécuriser le vélo suite à une réservation
+
+**Diagramme de cas d’utilisation :**
+
+# **État de l’art**
+
+**Restriction sur les volumes des vélos chez ouigo : **
+
+**Non autorisé : **
+
+Les tricycles, triporteurs, carrioles, tandems et autres équipements de gros volume ne sont pas acceptés à bord.
+
+**Dimension max : **
+
+Plié ou démonté, rangé dans une housse (au maximum 130 x 90 cm), il n’a pas besoin d’une place réservée.
+
+**Réservation : **
+
+**Source : **[**https://www.ter.sncf.com/hauts-de-france/services-contacts/services/embarquer-votre-velo-bord**](https://www.ter.sncf.com/hauts-de-france/services-contacts/services/embarquer-votre-velo-bord)
+
+## **État de l’art : Stationnement vertical**
+
+Le stationnement vertical pour vélos permet de réduire considérablement l'espace au sol occupé, généralement d'environ 40 % à 60 % par rapport à un stationnement horizontal classique.[[Stationnement vélo vertical et horizontal](https://stop-bike.fr/stationnement-velo-vertical-horizontal/)]
+
+| **Type de stationnement** | **Empreinte au sol (par vélo)** | **Hauteur nécessaire** | **Recul / Espace de manipulation** |
+| --- | --- | --- | --- |
+| **Horizontal classique** (au sol) | Environ **1,80 m à 2,00 m** de longueur et 60 cm de largeur. | Faible (la hauteur du vélo, soit environ 1,00 m). | Environ 1,50 m pour entrer et sortir le vélo facilement. |
+| **Vertical** (suspendu ou sur rack) | Environ **60 cm à 80 cm** de longueur (profondeur du mur) et 60 cm de largeur. | Élevée (au moins **2,00 m à 2,20 m** pour suspendre le vélo). | Plus important (environ **1,80 m à 2,00 m** de recul pour redresser et manipuler le vélo). |
+
+Systèmes de stationnement vertical pour vélos: 
+
+- [Bike rack, bicycle storage PARKIS](https://parkis.eu/) 
+
+- Entièrement mécanique et fonctionnant sans aucun raccordement électrique, PARKIS s'active automatiquement dès que la roue avant du cycle est engagée dans le chariot d'accueil. Un mécanisme interne déclenche la tension du ressort qui tracte le vélo vers le haut le long d'un rail vertical, réclamant uniquement de l'usager qu'il guide le guidon pour maintenir l'alignement. Ce dispositif prend en charge des charges allant jusqu'à 35 kg.
+
+[https://youtube.com/shorts/858XEcxvCTY?si=W6vtM5xz-OvU0Ya2](https://youtube.com/shorts/858XEcxvCTY?si=W6vtM5xz-OvU0Ya2)
+
+MOTEA commercialise plusieurs déclinaisons de lève-vélos mécaniques verticaux :
+
+- **Cranit WS5 (Lift mural ou autoportant) :**
+
+- **Fonctionnement :** Système de levage mécanique sans électricité assisté par ressorts/vérins.
+
+- **Usage :** Fixation murale ou sur structure autoportante.
+
+- **Spécificités :** Proposé en version individuelle ou en kits groupés (pour équiper des garages collectifs ou plusieurs vélos).
+
+- **Cranit LMS1 (Pivotant) :**
+
+- **Fonctionnement :** Combine une assistance mécanique au levage avec un bras pivotant latéralement.
+
+- **Capacité :** Adapté aux vélos lourds et vélos électriques (jusqu'à 32 kg).
+
+- **Avantage :** Permet d'écarter ou de plaquer le vélo contre le mur après l'élévation pour maximiser le gain de place.
+
+Vidéo motea : [https://www.youtube.com/watch?v=evhig1oIBlU](https://www.youtube.com/watch?v=evhig1oIBlU)
+
+- [Biohort](https://www.biohort.com/fr-fr/p/bikelift)[ - Bikelift](https://www.biohort.com/fr-fr/p/bikelift)
+
+- Le Biohort BikeLift s'appuie sur des ressorts de traction sans entretien pour élever des vélos pesant jusqu'à 30 kg et dotés de pneumatiques d'une largeur maximale de 77 mm. La cinématique requiert une légère pression initiale vers le bas sur le guidon pour libérer le verrouillage, à la suite de quoi le vérin mécanique hisse le cycle verticalement le long de sa glissière.
+
+[https://youtu.be/o7WOwLbbihU?si=gXhmqS0NCum6ykJB](https://youtu.be/o7WOwLbbihU?si=gXhmqS0NCum6ykJB)
+
+- [Lominck Mobility - Velowup Classic](https://lominckmobility.nl/fr/velowup-classic/) ⇒ [Lominck Mobility - Velowup Longtail](https://lominckmobility.nl/fr/velowup-longtail/)
+
+- [Altinnova - Wheelylift](https://www.altinnova.com/produits/stationnement-velos/rangements-velos-verticaux/wheelylift/)
+
+- [Broxap - Two-Tier Bike Racks: A Deep Dive into Efficient Bicycle Storage](https://www.broxap.com/blog/articles/two-tier-bike-racks-a-deep-dive-into-efficient-bicycle-storage.html)
+
+- [WOEHR - Bike Parking Lift](https://woehr.de/es/producto/bike-parking-lift.html)
+
+Ces technologies intègrent des mécanismes de compensation mécanique, pneumatique, ou des sous-ensembles robotisés automatisés afin d'annuler ou de réduire drastiquement l'effort requis lors des phases de rangement et de récupération du vélo.
+
+## **État de l’art : Informatique**
+
+[**ÖBB (Autriche)**](https://www.oebb.at/en/)** ****&**** **[**SBB CFF FFS**](https://www.sbb.ch/fr/loisirs-vacances/europe/villes-pays/autriche.html)** (Suisse) :** Lors de l'achat du billet de train, l'algorithme attribue automatiquement une place assise et un crochet vélo numéroté associé, évitant ainsi la surréservation. 
+
+- **Algorithme d'optimisation spatiale :** L'algorithme cherche en priorité à attribuer un siège à proximité visuelle ou dans la même voiture (*Coach/Wagon*) que le crochet réservé. Cela permet de réduire les déplacements des voyageurs dans le train et d'assurer la surveillance visuelle du vélo par son propriétaire. 
+
+[**Bikeep**](https://bikeep.com/products/smart-stations/battery/) : (solution globale de stationnement connecté) intègre le scan de QR code via son application mobile pour déverrouiller instantanément les bornes. 
+
+[**Bikeep**](https://bikeep.com/products/smart-stations/battery/)[ :](https://bikeep.com/products/smart-stations/battery/) Utilise l'application mobile en BLE/NFC en plus des cartes RFID physiques. 
+
+[**HID Global**](https://www.hidglobal.com/es)[ : ](https://www.hidglobal.com/es)Fournit les modules OEM de contrôle d'accès NFC/BLE embarqués que l'on retrouve dans de nombreuses bornes de consignes connectées. 
+
+[**GRIN Base : **](https://www.giken.com/en/products/grin-base-ec/)Des silos souterrains ou aériens entièrement robotisés qui avalent le vélo en moins de 10 secondes après une identification par carte à puce sans contact (IC Card) 
+
+## **##################################################**
+
+## **État de l’art : Locking Mechanism**
+
+Nous avons plusieurs systèmes permettant de verrouiller les vélos, nous avons : 
+
+Parkis : 
+
+### **Caractéristiques principales**
+
+- **Principe :** Ascenseur à vélo mural fonctionnant grâce à un système mécanique à ressort. Il ne nécessite aucun raccordement électrique.
+
+- **Fonctionnement :** L'utilisateur insère la roue avant dans le chariot coulissant (*dolly*), ce qui déclenche la remontée automatique du vélo le long du rail vertical.
+
+- **Capacité :** Supporte des vélos jusqu'à 30 kg (compatible avec la majorité des VAE / vélos électriques).
+
+- **Dimensions ****&**** Poids :** Environ 170 cm de hauteur x 20 cm de largeur x 25 cm de profondeur ; poids de l'appareil d'environ 6 à 8 kg.
+
+- **Compatibilité :** Roues à partir de 24 pouces. Largeur de pneu maximale de 61 mm (version standard) à 77 mm (version MTB).
+
+- **Bénéfice :** Gain d'espace au sol d'environ 40 % sans effort physique d'élévation.
+
+MOTEA commercialise plusieurs déclinaisons de lève-vélos mécaniques verticaux :
+
+- **Cranit WS5 (Lift mural ou autoportant) :**
+
+- **Fonctionnement :** Système de levage mécanique sans électricité assisté par ressorts/vérins.
+
+- **Usage :** Fixation murale ou sur structure autoportante.
+
+- **Spécificités :** Proposé en version individuelle ou en kits groupés (pour équiper des garages collectifs ou plusieurs vélos).
+
+- **Cranit LMS1 (Pivotant) :**
+
+- **Fonctionnement :** Combine une assistance mécanique au levage avec un bras pivotant latéralement.
+
+- **Capacité :** Adapté aux vélos lourds et vélos électriques (jusqu'à 32 kg).
+
+- **Avantage :** Permet d'écarter ou de plaquer le vélo contre le mur après l'élévation pour maximiser le gain de place.
+
+Vidéo motea : [https://www.youtube.com/watch?v=evhig1oIBlU](https://www.youtube.com/watch?v=evhig1oIBlU)
+
+### **1. Le mécanisme « Dolly » à mâchoires / auget (type PARKIS)**
+
+[https://parkis.eu/faq/](https://parkis.eu/faq/)
+
+**Principe :** Un chariot coulissant doté d'un auget métallique ou plastique profilé qui enserre la partie supérieure du pneu.
+
+- **Fonctionnement :** La roue pénètre dans un guide biseauté. Le poids ou la pression du vélo pousse le levier de verrouillage, ce qui resserre latéralement les parois du chariot sur le pneu et enclenche la remontée du rail.
+
+- **Avantages :** Maintien très stable sans contact direct avec les rayons ou le cadre.
+
+- **Limites :** Sensible à la largeur et à la forme du pneu (nécessite des versions adaptées pour pneus larges/VTT).
+
+### **2. Le mécanisme à pince / bascule automatique (type Wheelylift)**
+
+[Wheelymobility.com](https://wheelymobility.com/bicycle-lifts/)
+
+- **Principe :** Un bras articulé monté sur ressort ou vérin à gaz, doté d'un étrier à bascule.
+
+- **Fonctionnement :** Dès que la roue avant entre en contact avec la base de la pince, le poids du vélo déclenche un basculement mécanique. Ce mouvement verrouille le crochet sur le haut de la jante et déverrouille simultanément le bras de levage.
+
+- **Avantages :** Verrouillage et libération du levage en une seule action continue.
+
+- **Limites :** Nécessite une force d'impulsion minimale de la part de l'utilisateur pour engager la bascule.
+
+### **3. Le berceau enveloppant à friction (type Steadyrack)**
+
+[Steadyrack.com](https://www.steadyrack.com/pages/bike-racks-for-your-garage-how-to-save-space-with-steadyrack)
+
+- **Principe :** Un étrier fixe profilé en plastique/acier qui épouse la courbure de la roue.
+
+- **Fonctionnement :** Le vélo est engagé en poussant la roue avant dans le berceau. La géométrie de l'étrier utilise le poids propre du vélo pour le caler en trois points de contact sur le pneu.
+
+- **Avantages :** Pas de pièces mécaniques mobiles pour le verrouillage (fiabilité maximale) ; préserve la jante.
+
+- **Limites :** Ne fournit pas d'assistance motorisée ou par ressort au levage (verrouillage statique uniquement).
+
+### **4. Le crochet de jante traditionnel avec loquet (type Park Tool / Altinnova)**
+
+/[Altinnova.com](https://www.altinnova.com/produits/stationnement-velos/rangements-velos-verticaux/wheelylift/)
+
+- **Principe :** Un crochet rigide recouvert de caoutchouc, combiné ou non à un loquet de sécurité à ressort.
+
+- **Fonctionnement :** La jante vient se suspendre directement sur le crochet. Dans les versions sécurisées, un clapet ou un loquet se rabat automatiquement sur la jante pour éviter que le vélo ne se décroche accidentellement.
+
+- **Avantages :** Très simple, universel et peu coûteux.
+
+- **Limites :** Risque de marquer les jantes légères (notamment en carbone) et demande de soulever le vélo pour l'accrocher.
+
+##################################################
+
+# **Normes concernant les contraintes internes du matériel roulant**
+
+[**NF EN 45545-2**](https://begoodtex.com/fr/blog/en45545-2-railway-fire-safety-guide/): *Applications ferroviaires - Protection contre les incendies dans les véhicules ferroviaires - Exigences du comportement au feu des matériaux et des composants*.
+
+- **Contrainte** : Les matériaux (carters, plastiques, peintures, sangles, mousses) doivent respecter des critères stricts de non-propagation des flammes, faible opacité des fumées et absence de toxicité des gaz émis. Le niveau de risque à viser pour le matériel roulant régional/TGV est généralement **HL2 ou HL3**.
+
+[**NF EN 50155**](https://es.scribd.com/document/888919482/NF-EN-50155): *Applications ferroviaires - *[*Equipements électroniques utilisés sur le matériel roulant*](https://www.ip-systemes.com/details-norme+en50155+pour+les+applications+embarquees+ferroviaire+exigeantes-792.html).
+
+- **Contrainte** : Encadre les plages de tension d'alimentation de bord (ex: 24V, 72V ou 110V DC), la température de fonctionnement, la fiabilité de l'électronique et la protection contre les surtensions.
+
+**NF EN 50121-3-2** : Compatibilité Électromagnétique (CEM) - Matériel roulant - Appareils 
+
+- Émissions rayonnées : distance de mesure de référence de 10 m ; possibilité d’utiliser 3 m avec une limite augmentée de 10 dB, selon l’EN 61000-6-4.
+
+- Émissions conduites sur alimentation auxiliaire AC/DC : plages de mesure de 150 kHz à 500 kHz et de 500 kHz à 30 MHz, suivant l’EN 55016-2-1.
+
+- Qualité de tension sur prises AC destinées au public : fréquence de 50 Hz à 2 kHz et THD inférieur à 8 %.
+
+- Immunité aux champs RF rayonnés : niveau pouvant atteindre 20 V/m, selon la plage de fréquences et l’emplacement de l’équipement.
+
+- Immunité RF conduite : 10 V efficace, sur les accès et dans la plage de fréquences concernés.
+
+- Décharges électrostatiques (ESD) : ±6 kV par contact et ±8 kV dans l’air, selon l’applicabilité.
+
+- Transitoires électriques rapides (EFT/Burst) : niveau pouvant atteindre ±2 kV, selon le type d’accès.
+
+- Surtensions : niveaux pouvant atteindre ±2 kV en mode commun et ±1 kV en mode différentiel, selon le type d’accès.
+
+- Limites d’émissions conduites : à déterminer selon le port concerné et le tableau applicable de la norme ; les valeurs précédemment citées de 99 dBµV et 93 dBµV doivent être vérifiées dans l’édition de référence avant d’être reprises comme exigences définitives.
+
+[**NF EN 61373**](https://es.scribd.com/document/330611822/EN-61373)[ ](https://es.scribd.com/document/330611822/EN-61373): *Applications ferroviaires - Matériel roulant - Essais de chocs et vibrations*.
+
+- **Contrainte** : Le mécanisme d'élévation, le châssis et la serrure doivent résister à des essais de vibrations aléatoires et à des chocs répétés (Catégorie 1 Classe B pour matériel monté à l'intérieur du véhicule) pour garantir qu'aucune pièce ne se détache ou ne se rompe.
+
+[**NF EN 12663-1**](https://es.scribd.com/document/772981570/NF-EN-12663-1) : *Exigences de structure des caisses de véhicules ferroviaires*
+
+- **Contrainte** : Les points d'ancrage du mécanisme au sol, à la paroi ou aux montants métalliques de la caisse doivent résister aux accélérations d'urgence (jusqu'à $3g$ ou $5g$ selon les axes en cas de choc) sans se désolidariser de la structure du train
+
+[**STI PMR / NF EN 16584**](https://www.bav.admin.ch/dam/fr/sd-web/1u51K0OtkRY7/erlaeuterungen_zu_fpren16584.pdf) : *Conception destinée à l'usage par les Personnes à Mobilité Réduite (PMR)*.
+
+- **Contrainte** : Le couloir de circulation intérieur (*effective clear width*) doit être préservé lorsque le vélo est garé à la verticale. Aucune partie saillante pointue ne doit entraver le passage ou blesser un voyageur.
+
+**Cyber: **
+
+[**La norme CLC/TS 50701 :**](https://www.cencenelec.eu/news-events/news/2021/eninthespotlight/2021-06-10-new-clc-ts-50701-railways-cybersecurity/)** **
+
+Modélisation en zones et conduits : Cloisonnement strict des réseaux (le réseau Wi-Fi voyageurs est totalement isolé du réseau de signalisation ou de freinage du train)  
+
+# TER 2N NG
+
+- Caractéristiques principales
+
+- nombre de véhicules : 327 voitures en rames de 2 à 5 voitures
+
+- type de véhicule : EMU deux niveaux et à plancher bas
+
+- accès : 600 mm
+
+- hauteur : 4.32
+
+- Longueur de voiture: 27.35 / 26.4 m
+
+- largeur : 2.806 m
+
+- voltage double : 1.5 KVDC + 25 KVAC
+
+- capacité : 110 places assises par voitures
+
+- vitesse maximale : 160 km/h
+
+Étage bas		Étage haut Hauteur intérieure (approx.)
+
+       ~1,95 – 2,00 m			~1,90 – 1,95 m
+
+| Fonction de Service | Critère | Niveau | Flexibilité |
+| --- | --- | --- | --- |
+| FP1 | Effort utilisateur pour garer le vélo | 20 - 50 N | F1 |
+|  | Temps de rangement | ≤ 5-10 s | F1 |
+|  | Masse de vélo à lever (VAE inclus) | 25 kg | F1 |
+|  | Angle de levée (horizontal → vertical) | 90° ± 5° | F1 |
+|  | Compatibilité vélo : diamètre de roue / largeur de pneu | 20" à 29" / ≤ 60 mm | F2 |
+|  | Stabilité du vélo en position verticale | aucune chute ni balancement | F0 |
+|  | Absence de risque de pincement ou de blessure pour l’usager | absolu | F0 |
+|  | Vitesse de levée maximale (sécurité usager) | ≤ 0,2 m/s | F2 |
+| FC1 | Tension d’alimentation nominale | 24 V DC (plage 16,8 à 30 V) | F1 |
+|  | Puissance maximale appelable | ≤ 100 W | F2 |
+|  | Comportement en cas de coupure d’alimentation | vélo maintenu verrouillé, déverrouillage de secours possible | F1 |
+| FC2 | Accélérations longitudinales supportées | ≥ 3 g | F0 |
+|  | Accélérations verticales supportées | ≥ 3 g | F0 |
+|  | Accélérations latérales supportées | ≥ 1,5 g | F1 |
+|  | Tenue aux vibrations (essais type EN 61373) | aucune dégradation, aucun desserrage | F1 |
+|  | Type de fixation | démontable, sans soudure sur la structure du train | F2 |
+|  | Coefficient de sécurité sur les éléments porteurs | ≥ 2 | F1 |
+| FC3 | Hauteur maximale du système plus vélo en position verticale | ≤ 2 m | F0 |
+|  | Emprise au sol en position verticale | ≤ 0,6 m × 0,8 m | F1 |
+|  | Débattement maximal en position horizontale (vélo en transit) | ≤ 1,9 m de long | F1 |
+|  | Masse du système | ≤ 15 kg chaque composant  total <= 40 kg | F2 |
+| FC4 | Largeur libre de passage conservée dans la coursive | ≥ 0,8 m | F0 |
+|  | Aucune pièce en saillie dans la zone de circulation, vélo verrouillé | absolu | F0 |
+|  | Zone de balayage du vélo pendant la levée | hors de la coursive | F1 |
+|  | Nuisance sonore pendant la manœuvre | ≤ 60 dB(A) | F3 |
+| FC5 | Réaction au feu des matériaux (EN 45545) | niveau HL2 ou supérieur | F0 |
+|  | Arêtes et angles | arrondis, sans bord vif | F0 |
+|  | Hauteur de commande et de lecture du système d’authentification | 0,9 à 1,3 m | F1 |
+|  | Arrêt d’urgence ou déverrouillage manuel | présent et identifié | F0 |
+| FC6 | Énergie consommée par cycle de levée | *≤ 5 Wh* | F2 |
+|  | Puissance en veille | *≤ 0,5 W* | F2 |
+|  | Maintien de la position verticale | sans consommation (irréversibilité ou blocage mécanique) | F1 |
+|  | Rendement global de la chaîne de levée |  |  |
+| FC7 | Durée de vie en nombre de cycles | ≥ 10 000 cycles | F2 |
+|  | Temps d’intervention pour remplacer un module | ≤ 15 min | F2 |
+|  | Outillage nécessaire | outils standards uniquement | F1 |
+|  | Accessibilité des pièces d’usure (capot démontable) | oui | F1 |
+|  | Nettoyage et résistance à l’humidité et aux salissures | indice IP ≥ 54 | F2 |
+| FC8 | Verrouillage autorisé uniquement avec une réservation valide (code-barre) | absolu | F0 |
+|  | Déverrouillage uniquement avec le code de la réservation correspondante | absolu | F0 |
+|  | Effort d’arrachement supporté par le verrouillage | ≥ 1 000 N | F1 |
+|  | Temps de lecture et de validation du code | ≤ 2 s | F2 |
+|  | Code à usage unique et limité dans le temps | oui | F1 |
+|  | Verrouillage conservé pendant tout le trajet, vibrations comprises | absolu | F0 |
+
+Matrice des solutions (Stationnement verticale)
+
+| **Critères** | **Poids** | **PARKIS** |  | **Motea Cranit (WS5 / LMS1)** |  | **Lo Minck VelowUp!® (Classic / Longtail)** |  | **Biohort BikeLift** |  |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+|  |  | **Note** | **Score pondéré** | **Note** | **Score pondéré** | **Note** | **Score pondéré** | **Note** | **Score pondéré** |
+| Effort utilisateur / assistance au levage et simplicité d'usage (FP1 : 20–50 N, ≤ 5–10 s) | 4 | 5 | 20 | 4 | 16 | 4 | 16 | 4 | 16 |
+| Compatibilité vélo (25 kg VAE, roues 20" à 29", pneu ≤ 60 mm) | 4 | 4 | 16 | 4 | 16 | 4 | 16 | 4 | 16 |
+| Stabilité du vélo en position verticale (FP1) | 5 | 5 | 25 | 5 | 25 | 4 | 20 | 4 | 20 |
+| Sécurité de l'usager : pincement, vitesse de levée ≤ 0,2 m/s, arêtes (FP1, FC5) | 5 | 4 | 20 | 4 | 20 | 4 | 20 | 4 | 20 |
+| Hauteur ≤ 2 m, emprise ≤ 0,6 × 0,8 m, masse système (FC3) | 5 | 5 | 25 | 5 | 25 | 4 | 20 | 4 | 20 |
+| Libération de la coursive : largeur ≥ 0,8 m, pas de saillie, balayage (FC4) | 5 | 4 | 20 | 5 | 25 | 5 | 25 | 4 | 20 |
+| Tenue aux vibrations et aux accélérations (≥ 3 g, EN 61373) (FC2) | 5 | 4 | 20 | 3 | 15 | 3 | 15 | 3 | 15 |
+| Intégrabilité du verrouillage 24 V DC avec code-barre (FC1, FC8) | 5 | 3 | 15 | 2 | 10 | 3 | 15 | 2 | 10 |
+| Maintien de la position verticale sans consommation (FC6) | 4 | 5 | 20 | 5 | 20 | 5 | 20 | 5 | 20 |
+| Durée de vie ≥ 10 000 cycles et maintenance (FC7) | 3 | 4 | 12 | 4 | 12 | 4 | 12 | 5 | 15 |
+| Coût matériel par emplacement (hors pose, TTC) | 3 | 3 | 9 | 3 | 9 | 4 | 12 | 3 | 9 |
+| **Score total (sur 240)** |  |  | **202** |  | **193** |  | **191** |  | **181** |
+| **Classement** |  |  | **1e** |  | **2e** |  | **3e** |  | **4e** |
+
+*Score = note (1 à 5) × poids. Poids selon la flexibilité du CdC : F0 = 5, F1 = 4, F2 = 3, etc…*
+
+*Code couleur : * vert = bon (note 4–5)    jaune = moyen (note 3)    rouge = mauvais (note 1–2) 
+
+Justifications :
+
+| **Critère** | **Poids** | **Flexibilité** | **Justification** |
+| --- | --- | --- | --- |
+| Effort utilisateur / assistance au levage et simplicité d'usage (FP1 : 20–50 N, ≤ 5–10 s) | 4 | F1 | **Parkis : **remontée automatique par ressort dès que la roue avant est engagée dans le chariot, un seul geste **Motea : **levage mécanique assisté, sans électricité ; sur la LMS1, le bras pivotant demande un geste en plus **VelowUp : **mécanisme de levée intégré, pas besoin de soulever le vélo **Biohort : **ressort de traction : on accroche la roue puis une poussée suffit |
+| Compatibilité vélo (25 kg VAE, roues 20" à 29", pneu ≤ 60 mm) | 4 | F1 | **Parkis : **jusqu'à 30 kg avec le kit Booster, pneu jusqu'à 61 mm, mais roues à partir de 24" **Motea : **WS5 : 32 kg, pneu ≤ 8 cm, roues 24 à 29" ; version pivotante : 35 kg, pneu 54 à 70 mm **VelowUp : **version Extended jusqu'à 35 kg, variantes Longtail et Fatbike **Biohort : **30 kg, pneu 77 mm, jusqu'à 29" |
+| Stabilité du vélo en position verticale (FP1) | 5 | F0 | **Parkis : **Locking gates 3.0, roue arrière au sol, maintien très stable **Motea : **support de roue avant et de roue arrière, vélo tenu en deux points **VelowUp et Biohort : **crochet sur roue avant, roue arrière en appui (VelowUp Hook : attache roue arrière en plus) |
+| Sécurité de l'usager : pincement, vitesse de levée ≤ 0,2 m/s, arêtes (FP1, FC5) | 5 | F0 | **Parkis et Motea : **levée guidée sur rail, sans soulèvement manuel **VelowUp : **mécanisme de levée intégré **Biohort : **utilisation par les enfants uniquement sous surveillance (risque reconnu par le fabricant) |
+| Hauteur ≤ 2 m, emprise ≤ 0,6 × 0,8 m, masse système (FC3) | 5 | F0 | **Parkis : **1 700 × 344 × 150 mm **Motea : **WS5 : 1 762 × 357 × 183 mm, 2,6 kg, le plus léger **Biohort : **1 800 × 160 × 380 mm, 7,4 kg **VelowUp : **cotes non publiées, note estimée |
+| Libération de la coursive : largeur ≥ 0,8 m, pas de saillie, balayage (FC4) | 5 | F0 | **Motea LMS1 : **bras pivotant qui plaque le vélo contre le mur, meilleur gain de place **VelowUp : **pivot 180°, le vélo se rabat contre la paroi **Parkis et Biohort : **vertical fixe, recul de manipulation de 1,8 à 2,0 m |
+| Tenue aux vibrations et aux accélérations (≥ 3 g, EN 61373) (FC2) | 5 | F0 | Aucun système n'est testé selon l'EN 61373. **Parkis : **mâchoires sur jante : maintien positif **Motea : **maintien de la roue peu documenté **Biohort et VelowUp : **simple crochet, risque de décrochage |
+| Intégrabilité du verrouillage 24 V DC avec code-barre (FC1, FC8) | 5 | F0 | Ajout d'un actionneur et d'un lecteur nécessaire **Parkis : **boucle de cadenas seulement **VelowUp Hook : **point d'attache prévu pour un antivol **Motea : **aucun verrou documenté **Biohort : **boucle de cadenas seulement |
+| Maintien de la position verticale sans consommation (FC6) | 4 | F1 | Les systèmes sont tous passifs (0 W en veille). |
+| Durée de vie ≥ 10 000 cycles et maintenance (FC7) | 3 | F2 | **Biohort : **annoncé sans entretien **Parkis : **annoncé sans entretien **Motea et VelowUp : **mécanique à ressort, simple |
+| Coût matériel par emplacement (hors pose, TTC) | 3 | F2 | **VelowUp Classic : **≈ 208 € TTC **Motea Cranit WS5 : **354,99 € TTC **Parkis BASIC : **449 € TTC **Biohort BikeLift : **490 € |
+
+Matrice des solutions (Informatique) :
+
+| **Critères** | **Poids** | **A : QR code / code-barre (lecteur embarqué)** |  | **B : Clavier PIN** |  | **C : NFC / BLE via smartphone** |  | **D : Carte RFID / IC** |  |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+|  |  | **Note** | **Score pondéré** | **Note** | **Score pondéré** | **Note** | **Score pondéré** | **Note** | **Score pondéré** |
+| Sécurité et anti-fraude (FC8) | 5 | 4 | 20 | 2 | 10 | 4 | 20 | 1 | 5 |
+| Fonctionnement hors ligne : tunnels, zones sans réseau (FC8) | 5 | 5 | 25 | 5 | 25 | 5 | 25 | 5 | 25 |
+| Coût matériel par emplacement (sujet) | 5 | 2 | 10 | 2 | 10 | 3 | 15 | 4 | 20 |
+| Facilité de réalisation du prototype (sujet) | 4 | 4 | 16 | 2 | 8 | 2 | 8 | 2 | 8 |
+| Facilité d'utilisation du prototype (FC5) | 4 | 4 | 16 | 4 | 16 | 4 | 16 | 4 | 16 |
+| Consommation d'énergie (FC1, FC6) | 4 | 3 | 12 | 3 | 12 | 3 | 12 | 3 | 12 |
+| Maintenance et résistance (FC7) | 3 | 3 | 9 | 2 | 6 | 2 | 6 | 2 | 6 |
+| **Score total (sur 150)** |  |  | **108** |  | **87** |  | **102** |  | **92** |
+| **Classement** |  |  | **1e** |  | **4e** |  | **2e** |  | **3e** |
+
+*Score = note (1 à 5) × poids. Poids selon la flexibilité du CdC : F0 = 5, F1 = 4, F2 = 3, etc…*
+
+*Code couleur : * vert = bon (note 4–5)    jaune = moyen (note 3)    rouge = mauvais (note 1–2) 
+
+Justifications :
+
+| **Critère** | **Poids** | **Flexibilité** | **Justification** |
+| --- | --- | --- | --- |
+| Sécurité et anti-fraude (FC8) | 5 | F0 | **A (QR) : **code à usage unique et limité dans le temps, généré par l'appli et lié à la réservation, conforme à FC8 ; une capture d'écran ne sert plus une fois le code expiré **B (PIN) : **code court, devinable, partageable et lisible par-dessus l'épaule **C (NFC/BLE) : **échange avec le smartphone de l'usager, identifiant lié à son compte (modules type HID) **D (carte) : **carte réutilisable, non liée à une réservation précise, peut être prêtée, perdue ou volée |
+| Fonctionnement hors ligne : tunnels, zones sans réseau (FC8) | 5 | F0 | Les quatre solutions peuvent valider l'accès en local, sans réseau, à condition d'embarquer la base des réservations dans le lecteur. **A (QR) : **le code peut être signé et vérifié par le lecteur embarqué **D (carte) : **GRIN Base identifie l'usager par carte IC sans contact, sans dépendre du réseau |
+| Coût matériel par emplacement (sujet) | 5 | F0 | Note élevée = coût faible. **A (QR) : **un module lecteur 1D/2D coûte environ 40 $ (Waveshare), plus la vitre de protection **B (PIN) : **clavier étanche et afficheur à prévoir pour chaque emplacement **C (NFC/BLE) : **module certifié compatible smartphone (type HID) plus cher qu'un simple lecteur **D (carte) : **un module NFC/RFID 13,56 MHz (PN532) coûte environ 4 £ ; cartes peu chères |
+| Facilité de réalisation du prototype (sujet) | 4 | F1 | **A (QR) : **solution imposée par le sujet ; module en UART/USB facile à intégrer, l'appli génère déjà le code **B (PIN) : **interface clavier, affichage et gestion des codes à développer **C (NFC/BLE) : **développement côté smartphone et gestion de l'appairage **D (carte) : **enrôlement et distribution des cartes à organiser |
+| Facilité d'utilisation du prototype (FC5) | 4 | F1 | Les quatre solutions demandent un seul geste (présenter le téléphone, taper le code, approcher le téléphone ou badger) et peuvent être placées entre 0,9 et 1,3 m (FC5). |
+| Consommation d'énergie (FC1, FC6) | 4 | F1 | Aucune solution ne se démarque : toutes respectent ≤ 0,5 W en veille si le lecteur est mis en sommeil. **A (QR) : **210 mA en lecture, ≤ 25 mA en veille et 2 mA en sommeil sous 5 V, soit environ 0,13 W en veille |
+| Maintenance et résistance (FC7) | 3 | F2 | **A (QR) : **lecture optique sans contact derrière une vitre, seul un nettoyage est nécessaire **B (PIN) : **usure mécanique des touches et salissures **C (NFC/BLE) : **dépend des mises à jour des smartphones et de l'appli **D (carte) : **remplacement des cartes perdues ou abîmées |
+
+**3D Elements PARKIS**
+
+[https://parkis.eu/parkis/basic/](https://parkis.eu/parkis/basic/)
+
+**CAD Collabotive**
+
+[Collaborative Designer for SOLIDWORKS](https://www.youtube.com/watch?v=dsshbgmYEqc&t=7)
+
+[CATIA V5 with CLoud Services](https://www.youtube.com/watch?v=2uwQbKCRFsI&t=6)
+
+[https://blogs.solidworks.com/products/solidworks/connecting-with-the-3dexperience-platform-for-collaboration-data-sharing-and-secure-access/](https://blogs.solidworks.com/products/solidworks/connecting-with-the-3dexperience-platform-for-collaboration-data-sharing-and-secure-access/)	
+
+[https://intratechsa.co.za/images/Collaborative%20Designer.pdf](https://intratechsa.co.za/images/Collaborative%20Designer.pdf)
