@@ -1,87 +1,83 @@
 #include <WiFi.h>
-#include <WiFiClientSecure.h>
 
-// Credenciales de Red
+// Credenciales de la red Wi-Fi a la que se conecta el ESP32 (con salida a Internet)
 const char* ssid = "TU_SSID";
 const char* password = "TU_PASSWORD";
 
-// Servidor Web y Puerto (normalmente 443 para HTTPS)
-const char* server = "tu-servidor.com";
-const int port = 443;
+// Servidor desplegado en Google Cloud y puerto expuesto
+const char* server = "34.62.62.164";
+const int port = 8000;
 
-// 1. Certificado de la Autoridad Certificadora (CA Raíz)
-const char* root_ca = \
-"-----BEGIN CERTIFICATE-----\n" \
-"MIIDXTCCAkWgAwIBAgIJAL...\n" \
-"-----END CERTIFICATE-----\n";
+// Huella del dispositivo configurada en el seed del prototipo
+const char* device_fingerprint = "dev-fp-0001";
 
-// 2. Certificado del Cliente (ESP32)
-const char* client_cert = \
-"-----BEGIN CERTIFICATE-----\n" \
-"MIIDVzCCAj+gAwIBAgIUB...\n" \
-"-----END CERTIFICATE-----\n";
+WiFiClient client;
 
-// 3. Clave Privada del Cliente (ESP32)
-const char* client_key = \
-"-----BEGIN PRIVATE KEY-----\n" \
-"MIIEvgIBADANBgkqhkiG9w0B...\n" \
-"-----END PRIVATE KEY-----\n";
+void peticionGet(const char* path, bool usarDeviceHeader) {
+  Serial.printf("\nConectando a http://%s:%d%s ...\n", server, port, path);
 
-WiFiClientSecure secured_client;
+  if (!client.connect(server, port)) {
+    Serial.println("Error: No se pudo conectar al servidor en GCP. Revisa firewall de GCP, puerto 8000 o red Wi-Fi.");
+    return;
+  }
+
+  Serial.println("¡Conexión establecida!");
+
+  client.print("GET ");
+  client.print(path);
+  client.println(" HTTP/1.1");
+  client.print("Host: ");
+  client.print(server);
+  client.print(":");
+  client.println(port);
+
+  if (usarDeviceHeader) {
+    client.print("X-Device-Fingerprint: ");
+    client.println(device_fingerprint);
+  }
+
+  client.println("Connection: close");
+  client.println();
+
+  // Saltar cabeceras HTTP hasta la línea vacía
+  while (client.connected()) {
+    String line = client.readStringUntil('\n');
+    if (line == "\r" || line.length() == 0) {
+      break;
+    }
+  }
+
+  // Leer el cuerpo de la respuesta (JSON)
+  String payload = client.readString();
+  Serial.println("--- Respuesta recibida ---");
+  Serial.println(payload);
+  Serial.println("--------------------------");
+
+  client.stop();
+}
 
 void setup() {
   Serial.begin(115200);
   delay(1000);
 
-  // Conectar a Wi-Fi
   Serial.printf("Conectando a %s", ssid);
   WiFi.begin(ssid, password);
   while (WiFi.status() != WL_CONNECTED) {
     delay(500);
     Serial.print(".");
   }
-  Serial.println("\n¡Wi-Fi conectado!");
 
-  // Configurar los certificados para mTLS en WiFiClientSecure
-  secured_client.setCACert(root_ca);
-  secured_client.setCertificate(client_cert);
-  secured_client.setPrivateKey(client_key);
+  Serial.println("\n¡Wi-Fi conectado!");
+  Serial.print("IP del ESP32: ");
+  Serial.println(WiFi.localIP());
+
+  // 1) Probar endpoint público de clave Ed25519
+  peticionGet("/.well-known/bikelock-public-key", false);
 }
 
 void loop() {
-  Serial.println("\nIntentando conectar al servidor de forma segura (mTLS)...");
+  // 2) Consultar periódicamente el manifiesto firmado del dispositivo
+  peticionGet("/devices/me/manifest", true);
 
-  if (secured_client.connect(server, port)) {
-    Serial.println("¡Conexión mTLS establecida con éxito!");
-
-    // Realizar una petición GET de prueba para solicitar el JSON
-    secured_client.println("GET /api/datos.json HTTP/1.1");
-    secured_client.print("Host: ");
-    secured_client.println(server);
-    secured_client.println("Connection: close");
-    secured_client.println();
-
-    // Leer la cabecera de la respuesta HTTP
-    bool skipHeaders = true;
-    while (secured_client.connected()) {
-      String line = secured_client.readStringUntil('\n');
-      if (line == "\r") {
-        skipHeaders = false;
-        break;
-      }
-    }
-
-    // Leer el cuerpo de la respuesta (el JSON que necesitas)
-    String payload = secured_client.readString();
-    Serial.println("--- Contenido JSON recibido ---");
-    Serial.println(payload);
-    Serial.println("--------------------------------");
-
-    secured_client.stop();
-  } else {
-    Serial.println("Error: Falló la conexión mTLS. Verifica certificados o red.");
-  }
-
-  // Esperar 15 segundos antes de la siguiente petición
   delay(15000);
 }
